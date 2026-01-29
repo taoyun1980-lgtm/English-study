@@ -91,20 +91,20 @@ export default function IeltsScoreTracker() {
         </div>
 
         <div className="mt-6 grid gap-3 md:grid-cols-2">
-          {[
-            ['听力', listening, setListening],
-            ['阅读', reading, setReading],
-            ['写作', writing, setWriting],
-            ['口语', speaking, setSpeaking],
-          ].map(([label, value, setter]) => (
-            <label key={label as string} className="text-sm text-[#6b4b2d]">
+          {([
+            { label: '听力', value: listening, setter: setListening },
+            { label: '阅读', value: reading, setter: setReading },
+            { label: '写作', value: writing, setter: setWriting },
+            { label: '口语', value: speaking, setter: setSpeaking },
+          ] as const).map(({ label, value, setter }) => (
+            <label key={label} className="text-sm text-[#6b4b2d]">
               {label}
               <input
                 type="number"
                 step={0.5}
                 min={0}
                 max={9}
-                value={value as number}
+                value={value}
                 onChange={(event) => setter(Number(event.target.value))}
                 className="mt-2 w-full rounded-xl border border-[#e6c8a5] bg-white px-3 py-2"
               />
